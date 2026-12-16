@@ -1,0 +1,3 @@
+Derive each destination with relative_to(raw). Filter ingest_date, not service_date.
+Use dbfs:/Volumes/... for databricks fs commands and /Volumes/... in SQL.
+Create the Volume before reading any files. Use a table-to-table SELECT to generate lineage.
