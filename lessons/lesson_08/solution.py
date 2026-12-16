@@ -1,5 +1,9 @@
+from ztm.lib import dims
+
+
 def dim_time_of_day(spark):
-    raise NotImplementedError
+    return dims.dim_time_of_day(spark)
+
 
 def build_star(spark, raw_path):
-    raise NotImplementedError
+    return dims.build_star(spark, raw_path)
