@@ -1,0 +1,3 @@
+A stop can appear on many trips. Include the service date and scheduled start in the key.
+Use an explicit ROWS frame for a running total and an unbounded following frame for the final delay.
+Turn the first observation and each qualifying gap into a one, then sum that flag over the ordered prefix.
