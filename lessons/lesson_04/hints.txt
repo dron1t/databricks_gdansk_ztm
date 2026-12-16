@@ -1,0 +1,3 @@
+Compare a timestamp ending in Z with a naive static lastUpdate before converting either.
+Subtract the OLE epoch on the UTC session clock to preserve whole elapsed days.
+For the monotonicity check, order each distinct run by stop_sequence. Convert UTC to local before extracting a date.
