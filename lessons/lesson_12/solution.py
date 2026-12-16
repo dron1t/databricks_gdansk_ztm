@@ -1,11 +1,17 @@
+from ztm.lib import evolution, quality
+
+
 def with_rescued_data(df, contract):
-    raise NotImplementedError
+    return quality.with_rescued_data(df, contract)
+
 
 def quarantine_failures(df):
-    raise NotImplementedError
+    return quality.quarantine_failures(df)
 
-def evolve_bronze(spark, path, new_df, policy='strict'):
-    raise NotImplementedError
+
+def evolve_bronze(spark, path, new_df, policy="strict"):
+    return evolution.evolve_bronze(spark, path, new_df, policy)
+
 
 def compare_gps_versions(v1, v2):
-    raise NotImplementedError
+    return evolution.compare_gps_versions(v1, v2)
