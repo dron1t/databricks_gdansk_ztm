@@ -1,0 +1,3 @@
+Inspect the wire and target field names side by side before selecting columns.
+Use multiLine and explode, since there is one top-level object per file.
+Capture input_file_name() at the scan. Use a nullable timestamp expression to match Delta nullability.
