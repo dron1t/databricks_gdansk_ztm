@@ -1,8 +1,16 @@
 def read_departures(spark, raw_path):
-    raise NotImplementedError
+    from ztm.lib import observations
+
+    return observations.read_departures(spark, raw_path)
+
 
 def normalize_vehicle_code(df):
-    raise NotImplementedError
+    from ztm.lib import observations
+
+    return observations.normalize_vehicle_code(df)
+
 
 def conform_observations(gps, departures):
-    raise NotImplementedError
+    from ztm.lib import observations
+
+    return observations.conform_observations(gps, departures)
