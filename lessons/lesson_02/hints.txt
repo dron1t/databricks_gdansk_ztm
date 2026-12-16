@@ -1,0 +1,3 @@
+Read the path and payload_sha256 fields with Manifest.records().
+Separate payload identity from GPS fix identity. Collapse repeated fix keys before MERGE.
+Commit positions before the ledger. Test the recovery path using only the pytest scratch target.
