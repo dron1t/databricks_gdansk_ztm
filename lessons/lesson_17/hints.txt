@@ -1,0 +1,3 @@
+Each depends_on list should point only to its immediate predecessor.
+Keep the same checkpoint and source filename for the replay.
+Compare Jobs get with the bundle and inspect attempt_number on the ingest task after the schema change.
