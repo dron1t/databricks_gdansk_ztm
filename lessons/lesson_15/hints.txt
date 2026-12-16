@@ -1,0 +1,3 @@
+Measure an action before reading execution metrics. A lazy plan has no scan counts yet.
+Inspect the broadcast side of the physical join. Avoid broadcasting the large fact table.
+Use the active Spark session with DeltaTable.forPath and its optimize builder.
