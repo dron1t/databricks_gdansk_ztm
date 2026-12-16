@@ -1,0 +1,3 @@
+Read whole documents as text and apply from_json with a map schema for dynamic stop keys.
+Explode the map first and its departures array second. An empty array contributes no observations.
+Cast before the union. Spark can otherwise choose an unintended common type under ANSI mode.
