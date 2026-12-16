@@ -1,0 +1,3 @@
+Use generated for event time. The collector timestamp says when you learned about the fix.
+An append-mode window closes only after the watermark reaches its end.
+Use dropDuplicatesWithinWatermark on the two grain columns and inspect stateOperators after each batch.
