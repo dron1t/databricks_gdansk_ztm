@@ -1,11 +1,17 @@
+from ztm.lib import cdf
+
+
 def scd2_from_cdf(spark, bronze_path, starting_version):
-    raise NotImplementedError
+    return cdf.scd2_from_cdf(spark, bronze_path, starting_version)
+
 
 def late_arriving_member(dim, nk):
-    raise NotImplementedError
+    return cdf.late_arriving_member(dim, nk)
+
 
 def backfill_member(dim, member):
-    raise NotImplementedError
+    return cdf.backfill_member(dim, member)
+
 
 def expire_missing_members(spark, target, complete_snapshot, effective_date):
-    raise NotImplementedError
+    return cdf.expire_missing_members(spark, target, complete_snapshot, effective_date)
