@@ -1,0 +1,3 @@
+Read the endpoint directory with readStream and supply GPS_SCHEMA before load.
+Reuse flatten_positions so the batch and stream preserve the same file provenance.
+Choose one source row per fix before MERGE. Guard matched updates against older input.
