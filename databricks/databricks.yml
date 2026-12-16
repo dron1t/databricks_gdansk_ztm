@@ -1,0 +1,19 @@
+bundle:
+  name: gdansk_ztm
+include:
+  - resources/*.yml
+variables:
+  warehouse_id:
+    description: Serverless SQL warehouse ID
+  schema:
+    default: ztm_dev
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    variables:
+      schema: ztm_prod
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

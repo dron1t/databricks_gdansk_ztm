@@ -1,0 +1,37 @@
+resources:
+  dashboards:
+    quality:
+      display_name: ZTM data quality
+      warehouse_id: ${var.warehouse_id}
+      embed_credentials: false
+      serialized_dashboard:
+        datasets:
+          - name: quality
+            displayName: Quarantined envelopes
+            queryLines:
+              - "SELECT coalesce(sum(quarantined), 0) AS quarantined FROM workspace.${resources.schemas.learning.name}.dq_results WHERE observed_at >= current_timestamp() - INTERVAL 1 DAY"
+        pages:
+          - name: overview
+            displayName: Last 24 hours
+            layout:
+              - widget:
+                  name: quarantine_count
+                  queries:
+                    - name: main_query
+                      query:
+                        datasetName: quality
+                        fields:
+                          - name: quarantined
+                            expression: "`quarantined`"
+                        disaggregated: true
+                  spec:
+                    version: 2
+                    widgetType: counter
+                    encodings:
+                      value:
+                        fieldName: quarantined
+                        displayName: Quarantined envelopes
+                    frame:
+                      title: Quarantined envelopes in the last 24 hours
+                      showTitle: true
+                position: {x: 0, y: 0, width: 3, height: 3}

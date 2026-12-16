@@ -1,0 +1,34 @@
+resources:
+  jobs:
+    arrivals:
+      name: ztm-arrivals
+      max_concurrent_runs: 1
+      trigger:
+        file_arrival:
+          url: /Volumes/workspace/ztm_raw/landing/endpoint=gps_positions/
+          wait_after_last_change_seconds: 60
+      parameters:
+        - name: schema
+          default: ${resources.schemas.learning.name}
+        - name: trial
+          default: live
+        - name: run_id
+          default: "{{job.run_id}}"
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: ../notebooks/ingest.py
+          max_retries: 1
+          min_retry_interval_millis: 10000
+        - task_key: transform
+          depends_on:
+            - task_key: ingest
+          notebook_task:
+            notebook_path: ../notebooks/transform.py
+          max_retries: 1
+        - task_key: quality
+          depends_on:
+            - task_key: transform
+          notebook_task:
+            notebook_path: ../notebooks/quality.py
+          max_retries: 1

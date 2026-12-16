@@ -1,0 +1,5 @@
+CREATE OR REFRESH MATERIALIZED VIEW stop_health (
+  CONSTRAINT valid_intervals EXPECT (__END_AT IS NULL OR __END_AT > __START_AT)
+    ON VIOLATION FAIL UPDATE
+)
+AS SELECT stop_id, __START_AT, __END_AT FROM dim_stop_history;

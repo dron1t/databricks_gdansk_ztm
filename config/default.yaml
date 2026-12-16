@@ -1,0 +1,10 @@
+data_root: ./data
+tz: Europe/Warsaw
+spark:
+  spark.sql.shuffle.partitions: "4"
+  spark.sql.session.timeZone: UTC
+  spark.sql.ansi.enabled: "true"
+  spark.ui.enabled: "false"
+  spark.databricks.delta.retentionDurationCheck.enabled: "false"
+  spark.databricks.delta.snapshotPartitions: "4"
+  spark.ui.showConsoleProgress: "false"

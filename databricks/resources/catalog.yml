@@ -1,0 +1,6 @@
+resources:
+  schemas:
+    learning:
+      name: ${var.schema}
+      catalog_name: workspace
+      comment: Target-specific ZTM managed tables

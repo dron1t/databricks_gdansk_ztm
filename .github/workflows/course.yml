@@ -1,0 +1,25 @@
+name: Verify course
+on:
+  push:
+    branches: [course]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: make setup
+      - run: .venv/bin/ztm-collect once
+      - run: .venv/bin/python tools/lessonctl.py lint
+      - run: .venv/bin/python tools/lessonctl.py verify
