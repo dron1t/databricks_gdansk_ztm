@@ -1,11 +1,17 @@
+from ztm.lib import windows
+
+
 def latest_observation_per_grain(df, keys):
-    raise NotImplementedError
+    return windows.latest_observation_per_grain(df, keys)
+
 
 def delay_delta(df, keys):
-    raise NotImplementedError
+    return windows.delay_delta(df, keys)
+
 
 def segment_trips_by_gap(df, keys, gap_minutes=30):
-    raise NotImplementedError
+    return windows.segment_trips_by_gap(df, keys, gap_minutes)
+
 
 def fct_trip_punctuality(observations, plan):
-    raise NotImplementedError
+    return windows.fct_trip_punctuality(observations, plan)
