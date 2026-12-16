@@ -1,0 +1,3 @@
+Look up the two-column trip key together.
+Project dimensions to just the natural and surrogate keys before joining.
+A null foreign key after a left join maps to the explicit unknown member.
