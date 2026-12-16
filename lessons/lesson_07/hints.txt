@@ -1,0 +1,3 @@
+Reuse the readiness filter before exploding the dated stop array.
+Stage changed keys twice. A null merge key routes the second copy to the insert branch.
+Keep the processed date separately from the last attribute change.
