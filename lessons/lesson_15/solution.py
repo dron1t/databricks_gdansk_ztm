@@ -1,8 +1,13 @@
+from ztm.lib import maintenance
+
+
 def compact(path, zorder_by=()):
-    raise NotImplementedError
+    return maintenance.compact(path, zorder_by)
+
 
 def tune_shuffle_partitions(spark, partitions=None):
-    raise NotImplementedError
+    return maintenance.tune_shuffle_partitions(spark, partitions)
+
 
 def with_broadcast_dims(facts, dimensions):
-    raise NotImplementedError
+    return maintenance.with_broadcast_dims(facts, dimensions)
