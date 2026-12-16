@@ -1,0 +1,3 @@
+Compare the complete set of vehicle keys on each side, without assuming a version implies a change.
+A failed try_cast is a rescue candidate only if the original value was present.
+Check concrete types before appending. Use mergeSchema only for the additive policy.
