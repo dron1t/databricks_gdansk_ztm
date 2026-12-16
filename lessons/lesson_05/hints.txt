@@ -1,0 +1,3 @@
+Inspect agency[].topologyVersions.topologies[] and count the levels at which arrays occur.
+An outer positional expansion lets you keep the first row or the empty-parent placeholder.
+Strip a leading BOM before from_json. A document parsed as one row retains its nested range arrays.
