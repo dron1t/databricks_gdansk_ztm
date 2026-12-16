@@ -1,0 +1,3 @@
+Read CDF with startingVersion and keep postimages.
+Apply lag to the hash before applying lead to effective dates.
+Use WHEN NOT MATCHED BY SOURCE only with an explicitly complete publication.
