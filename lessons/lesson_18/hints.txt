@@ -1,0 +1,3 @@
+Read the stream schema at module scope before decorating the function.
+Use a closure to bind each materialized view name separately.
+Scope flow_progress to the current update and translate the null __END_AT into the lesson 7 sentinel.
