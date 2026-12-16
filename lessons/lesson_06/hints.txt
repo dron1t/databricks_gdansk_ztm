@@ -1,0 +1,3 @@
+The resource UUID in the summary link is stable even if the publisher changes its label.
+Treat startDate and endDate as inclusive. Keep daily anchor counts separate from provisional forecasts.
+Check dates in order and carry forward every failed gate. A cumulative minimum also works.
