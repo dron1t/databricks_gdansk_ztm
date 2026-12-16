@@ -1,2 +1,4 @@
 def build_bronze_vehicle_position(spark, raw_path, bronze_path=None):
-    raise NotImplementedError
+    from ztm.lib import bronze
+
+    return bronze.build_bronze_vehicle_position(spark, raw_path, bronze_path)
