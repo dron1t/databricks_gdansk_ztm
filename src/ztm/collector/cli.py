@@ -46,7 +46,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for action in ("once", "loop"):
         p = sub.add_parser(action)
-        p.add_argument("--max-requests-per-run", type=int, default=60)
+        p.add_argument("--max-requests-per-run", type=int, default=150)
         p.add_argument("--dry-run", action="store_true")
         if action == "once":
             p.add_argument("--endpoints")

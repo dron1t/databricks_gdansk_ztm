@@ -31,6 +31,14 @@ pytest tests/lesson_00 --data-report
 
 Gałęzie i tagi są lokalne. Po sklonowaniu całej historii i tagów utwórz lokalną gałąź `course` z `origin/course`, a następnie wykonaj `python tools/lessonctl.py publish`. Polecenie przestawia gałęzie lekcji, dlatego zawsze zachowuj własne rozwiązania osobno. Po poprawce z autosquash narzędzie odtwarza też tagi z kolejności commitów. `verify` kontroluje zadania i wcześniejsze lekcje oraz kompletną odpowiedź w odłączonych worktree. `verify --quick` zatrzymuje się na pierwszym oczekiwanym błędzie zadania, sprawdza zbieranie testów na odpowiedziach i wykonuje cały zestaw na końcu kursu.
 
+## Autorstwo kursu
+
+Pniem kursu jest pojedyncza, liniowa gałąź `course`: jeden commit startowy, a potem dwa commity na lekcję (`lesson NN: task`, następnie `lesson NN: answer`). Gałęzie lekcji są wyłącznie wskaźnikami w ten pień, dlatego zmiana wczesnej lekcji nigdy nie wymaga przestawiania późniejszych.
+
+`python tools/build_chain.py` odtwarza cały pień od nowa z rozwiązanego drzewa roboczego. Mapa `OWNERSHIP` przypisuje każdej lekcji moduły biblioteczne, których uczy. Commit zadania dostaje je z wyzerowanymi ciałami funkcji, czyli z zachowanymi sygnaturami, dekoratorami, docstringami i stałymi, więc moduł nadal się importuje, a pytest zbiera testy. Commit odpowiedzi wstawia pełną implementację i nigdy nie dotyka katalogu `tests`. Nieużywane po wyzerowaniu importy są usuwane, aby `ruff` przechodził także na gałęzi zadania.
+
+Po przebudowie wykonaj `python tools/lessonctl.py publish`, które przestawia tagi i gałęzie, a potem `make verify`. Kolejność jest stała: edytuj drzewo robocze, przebuduj, opublikuj, zweryfikuj. Nie dokładaj commitów na szczyt `course` poza tym schematem, ponieważ `lessonctl lint` sprawdza temat i rodzica każdego commitu i odrzuci pień o innym kształcie.
+
 ## Kolektor
 
 `make collect-bg` jedynie drukuje plist launchd dla profilu realtime. `make start` uruchamia dwa procesy w bieżącym koncie, bez instalowania agenta. Sprawdzaj je przez `make status`, zatrzymuj przez `make stop`. Logi i PID są w `logs/`. Po wylogowaniu lub ponownym uruchomieniu komputera sprawdź status. Podczas uśpienia dane nie napływają. Alternatywny tryb dla pojedynczej sesji to `mkdir -p logs && caffeinate -i ztm-collect loop --profile realtime >> logs/collector.log 2>&1 &`. Nie uruchamiaj dwóch kopii tego samego profilu.

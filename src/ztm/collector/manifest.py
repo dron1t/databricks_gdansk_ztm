@@ -28,3 +28,12 @@ class Manifest:
 
     def latest(self):
         return {r["url"]: r for r in self.records() if r.get("path")}
+
+    def latest_by_endpoint(self):
+        """Most recent record per endpoint name, successful or not.
+
+        `latest()` keys on URL, which never resolves for fan-out endpoints such as
+        stop_times whose URLs carry a route and date. Records arrive in ingest-date
+        order, so the last write wins.
+        """
+        return {r["endpoint"]: r for r in self.records() if r.get("endpoint")}

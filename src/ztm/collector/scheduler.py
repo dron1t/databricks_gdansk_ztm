@@ -121,6 +121,22 @@ class PollLoop:
                 else:
                     self.poll(ep)
 
+    def stale_daily(self, due, today):
+        """Daily endpoints with no capture recorded for today.
+
+        A restart, a sleeping machine or a first start outside the 03:00 window must not
+        cost a whole day of dimension snapshots: the feed publishes once per day, so a
+        late fetch still gets that day's publication, and an already-captured day is a
+        cheap conditional GET that lands as `not_modified` or `duplicate`.
+        """
+        seen = self.manifest.latest_by_endpoint()
+        return [
+            k
+            for k in due
+            if str(today) != (seen.get(k, {}).get("fetched_at") or "")[:10]
+            and (registry()[k].kind != "weekly" or today.weekday() == 0)
+        ]
+
     def loop(self, profile, limit):
         due = {
             k: 0
@@ -128,6 +144,11 @@ class PollLoop:
             if e.kind == profile or (profile == "daily" and e.kind == "weekly")
         }
         timer = Event()
+        if profile == "daily":
+            catch_up = self.stale_daily(due, datetime.now(self.zone).date())
+            if catch_up:
+                print("catch-up:", ",".join(catch_up), flush=True)
+                self.once(catch_up, limit)
         while True:
             if profile == "daily":
                 now = datetime.now(self.zone)
